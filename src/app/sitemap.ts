@@ -6,7 +6,7 @@ import { absoluteUrl } from "@/lib/utils";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  const staticPages = ["/submit", "/search", "/about", "/contact", "/privacy", "/terms"];
+  const staticPages = ["/submit", "/about", "/contact", "/privacy", "/terms"];
 
   return [
     {

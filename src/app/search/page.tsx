@@ -15,14 +15,27 @@ export async function generateMetadata({ searchParams }: SearchPageProps): Promi
   const { q } = await searchParams;
   const query = q?.trim();
 
-  return createMetadata({
+  return {
+    ...createMetadata({
     title: query ? `Search Results for ${query}` : "Search AI Tools",
     description: query
       ? `Search results for ${query} across our AI tools directory, including matching categories, tags, and tool pages.`
       : "Search the AI tools directory to find free, freemium, and paid tools by keyword, tag, or category.",
     path: "/search",
     keywords: query ? [query, "AI tools search"] : ["search AI tools", "AI tools directory search"]
-  });
+    }),
+    robots: {
+      index: false,
+      follow: true,
+      googleBot: {
+        index: false,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1
+      }
+    }
+  };
 }
 
 export default async function SearchPage({ searchParams }: SearchPageProps) {
