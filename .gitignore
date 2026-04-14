@@ -1,0 +1,9 @@
+.next
+node_modules
+out
+dist
+coverage
+*.log
+next-env.d.ts
+src/data/tools.generated.json
+node_modules

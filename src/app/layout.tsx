@@ -1,0 +1,83 @@
+import type { Metadata } from "next";
+import { Inter } from "next/font/google";
+
+import { JsonLd } from "@/components/json-ld";
+import { organization } from "@/lib/content";
+import { Footer, Navbar } from "@/components/site-chrome";
+import { siteConfig } from "@/lib/seo";
+import { absoluteUrl } from "@/lib/utils";
+
+import "./globals.css";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap"
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://allinoneai.site"),
+  title: {
+    default: "Discover the Best AI Tools in 2026 | All in One AI",
+    template: "%s | All in One AI"
+  },
+  description: siteConfig.description,
+  keywords: siteConfig.keywords,
+  authors: [{ name: organization.name, url: absoluteUrl("/") }],
+  creator: organization.name,
+  publisher: organization.name,
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1
+    }
+  }
+};
+
+export default function RootLayout({
+  children
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en">
+      <body className={`${inter.variable} min-h-screen bg-[#faf7f1] font-[family-name:var(--font-inter)] text-stone-900 antialiased`}>
+        <JsonLd
+          data={[
+            {
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              name: siteConfig.name,
+              description: siteConfig.description,
+              url: absoluteUrl("/"),
+              potentialAction: {
+                "@type": "SearchAction",
+                target: `${absoluteUrl("/search?q={search_term_string}")}`,
+                "query-input": "required name=search_term_string"
+              }
+            },
+            {
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              name: organization.name,
+              legalName: organization.legalName,
+              url: absoluteUrl("/"),
+              email: organization.email,
+              description: organization.description
+            }
+          ]}
+        />
+        <div className="relative">
+          <Navbar />
+          <main>{children}</main>
+          <Footer />
+        </div>
+      </body>
+    </html>
+  );
+}

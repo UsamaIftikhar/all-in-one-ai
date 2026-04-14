@@ -1,0 +1,45 @@
+{
+  "name": "awesome-ai-tools",
+  "version": "1.0.0",
+  "description": "Production-ready AI tools directory built from the markdown source lists in this repository.",
+  "private": true,
+  "scripts": {
+    "data:generate": "node scripts/generate-data.mjs",
+    "predev": "npm run data:generate",
+    "dev": "next dev",
+    "prebuild": "npm run data:generate",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint ."
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mahseema/awesome-ai-tools.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/mahseema/awesome-ai-tools/issues"
+  },
+  "homepage": "https://github.com/mahseema/awesome-ai-tools#readme",
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.8.0",
+    "next": "^16.2.3",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5",
+    "tailwind-merge": "^3.5.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.2.2",
+    "@types/node": "^25.6.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "eslint": "^9.39.4",
+    "eslint-config-next": "^16.2.3",
+    "tailwindcss": "^4.2.2",
+    "typescript": "^6.0.2"
+  }
+}
