@@ -1,18 +1,18 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
-import { DirectoryExplorer } from "@/components/directory-explorer";
+import { FeedbackForm } from "@/components/feedback-form";
 import { FaqSection } from "@/components/faq-section";
 import { JsonLd } from "@/components/json-ld";
 import {
   CategoryGrid,
   Container,
-  FeaturedStrip,
   Hero,
   SectionHeading,
   ToolCard
 } from "@/components/site-chrome";
 import { guideDefinitions, homeFaqs } from "@/lib/content";
-import { allTools, categories, featuredTools, trendingTools } from "@/lib/data";
+import { categories, featuredTools, trendingTools } from "@/lib/data";
 import { buildFaqSchema, createMetadata } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/utils";
 
@@ -43,73 +43,83 @@ export default function HomePage() {
                 name: tool.name
               }))
             }
-          }
-          ,
+          },
           buildFaqSchema(homeFaqs)
         ]}
       />
 
-      <Hero totalTools={allTools.length} />
+      <Hero />
 
-      <Container className="space-y-16 py-16">
-        <section id="featured">
-          <SectionHeading
-            eyebrow="Paid placement ready"
-            title="Featured and editor's choice tools"
-            description="Prime above-the-fold positions for standout products, newsletter sponsors, and future featured placements."
-          />
-          <FeaturedStrip tools={featuredTools} />
-        </section>
-
+      <Container className="space-y-20 py-16 lg:py-20">
         <section>
           <SectionHeading
             eyebrow="Categories"
-            title="Browse tools by category"
-            description="Clean, keyword-rich category pages help users compare AI tools faster and create a stronger internal linking structure for SEO."
+            title="Browse categories built for fast discovery"
+            description="Jump into focused groups of AI tools and open category pages that keep comparison easy and navigation clean."
+            action={
+              <Link
+                href="/tools"
+                className="inline-flex items-center gap-2 rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-700 transition hover:border-orange-300 hover:text-stone-950"
+              >
+                View all tools
+                <ArrowRight className="size-4" />
+              </Link>
+            }
           />
           <CategoryGrid items={categories.slice(0, 8)} />
         </section>
 
         <section>
           <SectionHeading
-            eyebrow="Trending now"
-            title="Trending AI tools"
-            description="Popular tools with strong search demand and clear visitor intent. Useful for homepage freshness and affiliate placements."
+            eyebrow="Popular tools"
+            title="Explore more tools from the directory"
+            description="These cards surface popular listings in a responsive grid while keeping the same tool detail and external link behavior."
             action={
               <Link
-                href="/submit"
+                href="/tools"
                 className="inline-flex items-center rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-700 transition hover:border-orange-300 hover:text-stone-950"
               >
-                Submit a tool
+                Open full directory
               </Link>
             }
           />
-          <div className="grid gap-4 lg:grid-cols-4">
-            <div className="space-y-4 lg:col-span-3">
-              <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-                {trendingTools.slice(0, 6).map((tool) => (
-                  <ToolCard key={tool.slug} tool={tool} />
-                ))}
-              </div>
-            </div>
-            <div className="space-y-4">
-              <InfoPanel
-                title="How to use this directory"
-                description="Start with a category, then narrow the list using pricing, tags, and search terms that match your real workflow."
-              />
-              <InfoPanel
-                title="Good launch focus"
-                description="Prioritize your highest-intent pages first: best AI tools, free AI tools, core categories, and your strongest tool reviews."
-              />
-            </div>
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            {trendingTools.slice(0, 6).map((tool) => (
+              <ToolCard key={tool.slug} tool={tool} />
+            ))}
+          </div>
+        </section>
+
+        <section className="rounded-[2rem] border border-stone-200 bg-[#f5efe4] p-8 shadow-sm">
+          <SectionHeading
+            eyebrow="How it works"
+            title="A better path from browsing to choosing"
+            description="The homepage now guides visitors through discovery in a more structured order: learn what the site does, browse categories, review standout tools, then search the full directory."
+          />
+          <div className="grid gap-4 md:grid-cols-3">
+            <ProcessCard
+              step="01"
+              title="Browse categories"
+              description="Open a focused category to reduce noise and start with the right tool type."
+            />
+            <ProcessCard
+              step="02"
+              title="Compare tools"
+              description="Use cards, descriptions, pricing, and tags to build a shortlist quickly."
+            />
+            <ProcessCard
+              step="03"
+              title="Open detail pages"
+              description="Review the full tool page, then click through to visit the product itself."
+            />
           </div>
         </section>
 
         <section>
           <SectionHeading
-            eyebrow="Editorial landing pages"
-            title="Guides built for high-intent SEO queries"
-            description="These pages target the keyword patterns that often rank better than raw directory lists alone, while still passing users deeper into category and tool pages."
+            eyebrow="Guides"
+            title="Explore editorial pages and supporting content"
+            description="Guide pages give users another way to navigate the directory through broader discovery topics and high-intent browsing paths."
           />
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {guideDefinitions.map((guide) => (
@@ -126,44 +136,48 @@ export default function HomePage() {
           </div>
         </section>
 
-        <DirectoryExplorer
-          tools={allTools}
-          categories={categories}
-          title="Search and filter the full AI tools directory"
-          description="Use search, category filters, and tags to discover the best AI tools for writing, image generation, video creation, coding, SEO, and more."
-        />
-
-        <section className="rounded-[2rem] border border-stone-200 bg-[#f5efe4] p-8 shadow-sm">
-          <SectionHeading
-            eyebrow="Trust and monetization"
-            title="Turn the directory into a real startup asset"
-            description="The site now supports ads, affiliate buttons, submission flows, editorial pages, legal pages, and stronger trust signals that help both visitors and search engines."
-          />
-          <div className="flex flex-wrap gap-3">
-            <Link
-              href="/submit"
-              className="inline-flex items-center rounded-full bg-stone-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-stone-800"
-            >
-              Open submit page
-            </Link>
-            <Link
-              href="/ai-text-tools"
-              className="inline-flex items-center rounded-full border border-stone-300 bg-white px-5 py-3 text-sm font-semibold text-stone-700 transition hover:border-orange-300 hover:text-stone-950"
-            >
-              View category example
-            </Link>
-            <Link
-              href="/about"
-              className="inline-flex items-center rounded-full border border-stone-300 bg-white px-5 py-3 text-sm font-semibold text-stone-700 transition hover:border-orange-300 hover:text-stone-950"
-            >
-              Read about page
-            </Link>
+        <section className="grid gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-start">
+          <div className="rounded-[2rem] border border-stone-200 bg-white p-8 shadow-[0_12px_36px_rgba(28,25,23,0.06)]">
+            <SectionHeading
+              eyebrow="Feedback"
+              title="Help us improve the directory experience"
+              description="Share quick feedback about the layout, discovery flow, or the kinds of AI tools you want to see featured."
+            />
+            <div className="grid gap-4 sm:grid-cols-2">
+              <InfoPanel
+                title="Simple and direct"
+                description="The form keeps the feedback step lightweight so visitors can respond quickly."
+              />
+              <InfoPanel
+                title="Useful signals"
+                description="Feedback helps improve category coverage, homepage structure, and the clarity of tool pages."
+              />
+            </div>
           </div>
+          <FeedbackForm />
         </section>
 
         <FaqSection title="AI tools directory FAQ" items={homeFaqs} />
       </Container>
     </>
+  );
+}
+
+function ProcessCard({
+  step,
+  title,
+  description
+}: Readonly<{
+  step: string;
+  title: string;
+  description: string;
+}>) {
+  return (
+    <div className="rounded-[1.5rem] border border-stone-200 bg-white p-5 shadow-sm">
+      <p className="text-sm font-semibold text-orange-700">{step}</p>
+      <p className="mt-3 text-lg font-semibold tracking-tight text-stone-950">{title}</p>
+      <p className="mt-2 text-sm leading-7 text-stone-600">{description}</p>
+    </div>
   );
 }
 

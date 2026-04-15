@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, BadgeCheck, Flame, Menu, Search, Sparkles, Star } from "lucide-react";
+import { ArrowRight, BadgeCheck, Flame, Menu, Search, Star } from "lucide-react";
 
 import { GlobalSearchForm } from "@/components/global-search-form";
 import type { CategorySummary, Tool } from "@/lib/types";
@@ -19,35 +19,22 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-stone-200/80 bg-[rgba(250,247,241,0.88)] backdrop-blur">
       <Container className="flex h-18 items-center justify-between gap-4">
-        <Link href="/" className="flex items-center gap-3 text-sm font-semibold tracking-tight text-stone-900">
-          <div className="flex size-10 items-center justify-center rounded-2xl border border-stone-300 bg-white shadow-[0_8px_24px_rgba(28,25,23,0.06)]">
-            <Sparkles className="size-4 text-orange-500" />
-          </div>
-          <div>
-            <span className="block text-base">All in One AI</span>
-            <span className="block text-xs font-medium text-stone-500">Premium AI tools discovery</span>
-          </div>
+        <Link href="/" className="flex items-center gap-3 font-extrabold tracking-tight text-stone-900" style={{ fontSize: "18px" }}>
+          <span>All in One AI</span>
         </Link>
 
-        <div className="hidden flex-1 justify-center lg:flex">
-          <GlobalSearchForm compact className="w-full max-w-md" />
-        </div>
-
-        <nav className="hidden items-center gap-8 text-sm font-medium text-stone-600 md:flex">
-          <Link href="/#directory" className="transition hover:text-stone-950">
+        <nav className="hidden flex-1 items-center justify-center gap-8 text-sm font-medium text-stone-600 md:flex">
+          <Link href="/" className="transition hover:text-stone-950">
+            Home
+          </Link>
+          <Link href="/tools" className="transition hover:text-stone-950">
             Explore
           </Link>
-          <Link href="/best-ai-tools" className="transition hover:text-stone-950">
-            Guides
+          <Link href="/about" className="transition hover:text-stone-950">
+            About
           </Link>
-          <Link href="/#featured" className="transition hover:text-stone-950">
-            Featured
-          </Link>
-          <Link href="/ai-marketing-tools" className="transition hover:text-stone-950">
-            Marketing
-          </Link>
-          <Link href="/submit" className="transition hover:text-stone-950">
-            Submit Tool
+          <Link href="/contact" className="transition hover:text-stone-950">
+            Contact
           </Link>
         </nav>
 
@@ -74,64 +61,84 @@ export function Navbar() {
 export function Footer() {
   return (
     <footer className="border-t border-stone-200 bg-[#f5f0e6]">
-      <Container className="flex flex-col gap-6 py-10 text-sm text-stone-600 md:flex-row md:items-center md:justify-between">
-        <div>
-          <p className="font-semibold text-stone-900">All in One AI</p>
-          <p>Discover the best AI tools in 2026 with SEO-friendly tool pages, filters, and curated picks.</p>
+      <Container className="py-14">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
+          <div className="max-w-xl">
+            <p className="text-lg font-semibold tracking-tight text-stone-900">All in One AI</p>
+            <p className="mt-3 text-sm leading-7 text-stone-600">
+              Discover the best AI tools with searchable listings, category pages, and clean tool detail pages built
+              for fast comparison.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link
+                href="/tools"
+                className="inline-flex items-center rounded-full bg-stone-950 px-4 py-2 text-sm font-semibold text-white transition hover:bg-stone-800"
+              >
+                Explore Tools
+              </Link>
+              <Link
+                href="/submit"
+                className="inline-flex items-center rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-700 transition hover:border-orange-300 hover:text-stone-950"
+              >
+                Submit Tool
+              </Link>
+            </div>
+          </div>
+
+          <div className="grid gap-8 sm:grid-cols-3">
+            <FooterLinkGroup
+              title="Directory"
+              links={[
+                { href: "/", label: "Home" },
+                { href: "/about", label: "About" },
+                { href: "/contact", label: "Contact" },
+                { href: "/submit", label: "Submit Tool" }
+              ]}
+            />
+            <FooterLinkGroup
+              title="Browse"
+              links={[
+                { href: "/tools", label: "All Tools" },
+                { href: "/best-ai-tools", label: "Best AI Tools" },
+                { href: "/ai-text-tools", label: "AI Text Tools" },
+                { href: "/ai-image-tools", label: "AI Image Tools" }
+              ]}
+            />
+            <FooterLinkGroup
+              title="Legal"
+              links={[
+                { href: "/privacy", label: "Privacy" },
+                { href: "/terms", label: "Terms" }
+              ]}
+            />
+          </div>
         </div>
-        <div className="flex flex-wrap items-center gap-4">
-          <Link href="/" className="transition hover:text-stone-950">
-            Home
-          </Link>
-          <Link href="/best-ai-tools" className="transition hover:text-stone-950">
-            Best AI Tools
-          </Link>
-          <Link href="/submit" className="transition hover:text-stone-950">
-            Submit Tool
-          </Link>
-          <Link href="/ai-text-tools" className="transition hover:text-stone-950">
-            AI Text Tools
-          </Link>
-          <Link href="/ai-image-tools" className="transition hover:text-stone-950">
-            AI Image Tools
-          </Link>
-          <Link href="/about" className="transition hover:text-stone-950">
-            About
-          </Link>
-          <Link href="/contact" className="transition hover:text-stone-950">
-            Contact
-          </Link>
-          <Link href="/privacy" className="transition hover:text-stone-950">
-            Privacy
-          </Link>
-          <Link href="/terms" className="transition hover:text-stone-950">
-            Terms
-          </Link>
+
+        <div className="mt-10 flex flex-col gap-3 border-t border-stone-200 pt-6 text-sm text-stone-500 sm:flex-row sm:items-center sm:justify-between">
+          <p>Built for cleaner AI tool discovery in 2026.</p>
+          <p>Search, compare, and open the right tool faster.</p>
         </div>
       </Container>
     </footer>
   );
 }
 
-export function Hero({
-  totalTools
-}: Readonly<{
-  totalTools: number;
-}>) {
+export function Hero() {
   return (
     <section className="relative overflow-hidden border-b border-stone-200 bg-[#f8f3ea]">
-      <Container className="grid gap-10 py-16 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:py-24">
+      <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-white/60 to-transparent" aria-hidden="true" />
+      <Container className="relative grid gap-10 py-16 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:py-24">
         <div className="max-w-3xl">
           <span className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-white/80 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-orange-700 shadow-sm">
             <BadgeCheck className="size-4" />
             AI Tools Directory
           </span>
           <h1 className="mt-6 text-4xl font-semibold tracking-tight text-stone-950 sm:text-5xl lg:text-6xl">
-            Discover the Best AI Tools in 2026
+            Discover the Best AI Tools
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-8 text-stone-600">
-            Compare the best AI tools, generative AI tools, free AI tools, and niche workflow apps across text,
-            image, video, code, audio, marketing, and more.
+            Find, compare, and explore AI tools across writing, image generation, coding, marketing, video, audio,
+            and more in one clean directory built for real discovery.
           </p>
           <GlobalSearchForm className="mt-8" />
           <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -139,7 +146,7 @@ export function Hero({
               href="#directory"
               className="inline-flex items-center gap-2 rounded-full bg-stone-950 px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-stone-800"
             >
-              Start Exploring
+              Explore Tools
               <ArrowRight className="size-4" />
             </a>
             <Link
@@ -149,46 +156,34 @@ export function Hero({
               Submit Your Tool
             </Link>
           </div>
-          <div className="mt-8 grid gap-4 sm:grid-cols-3">
-            <StatCard label="Indexed tools" value={`${totalTools}+`} />
-            <StatCard label="SEO-first pages" value="Static + fast" />
-            <StatCard label="Monetization" value="Ads + affiliate" />
-          </div>
         </div>
 
-        <div className="rounded-[2rem] border border-stone-200 bg-white p-6 shadow-[0_24px_80px_rgba(28,25,23,0.08)]">
-          <div className="rounded-[1.5rem] border border-stone-200 bg-[#faf7f1] p-5">
-            <div className="flex items-center gap-3 rounded-2xl border border-stone-200 bg-white px-4 py-4 shadow-sm">
-              <Search className="size-5 text-stone-400" />
-              <div>
-                <p className="text-sm font-semibold text-stone-900">Search the directory</p>
-                <p className="text-sm text-stone-500">Find AI writing, image, SEO, video, and coding tools fast.</p>
-              </div>
-            </div>
-            <div className="mt-5 grid gap-3">
-              {["Best AI tools", "Free AI tools", "AI text tools", "AI marketing tools"].map((term) => (
-                <div
-                  key={term}
-                  className="flex items-center justify-between rounded-2xl border border-stone-200 bg-white px-4 py-3 text-sm text-stone-600 transition hover:-translate-y-0.5 hover:border-orange-200 hover:shadow-sm"
-                >
-                  <span>{term}</span>
-                  <ArrowRight className="size-4 text-stone-400" />
+        <div className="grid gap-4">
+          <div className="rounded-[2rem] border border-stone-200 bg-white p-6 shadow-[0_24px_80px_rgba(28,25,23,0.08)]">
+            <div className="rounded-[1.5rem] border border-stone-200 bg-[#faf7f1] p-5">
+              <div className="flex items-center gap-3 rounded-2xl border border-stone-200 bg-white px-4 py-4 shadow-sm">
+                <Search className="size-5 text-stone-400" />
+                <div>
+                  <p className="text-sm font-semibold text-stone-900">Search the directory</p>
+                  <p className="text-sm text-stone-500">Find AI writing, image, SEO, video, and coding tools fast.</p>
                 </div>
-              ))}
+              </div>
+              <div className="mt-5 grid gap-3">
+                {["Best AI tools", "Free AI tools", "AI text tools", "AI marketing tools"].map((term) => (
+                  <div
+                    key={term}
+                    className="flex items-center justify-between rounded-2xl border border-stone-200 bg-white px-4 py-3 text-sm text-stone-600 transition hover:-translate-y-0.5 hover:border-orange-200 hover:shadow-sm"
+                  >
+                    <span>{term}</span>
+                    <ArrowRight className="size-4 text-stone-400" />
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
       </Container>
     </section>
-  );
-}
-
-function StatCard({ label, value }: Readonly<{ label: string; value: string }>) {
-  return (
-    <div className="rounded-3xl border border-stone-200 bg-white px-5 py-4 shadow-sm">
-      <p className="text-sm text-stone-500">{label}</p>
-      <p className="mt-1 text-xl font-semibold tracking-tight text-stone-950">{value}</p>
-    </div>
   );
 }
 
@@ -219,13 +214,13 @@ export function SectionHeading({
 
 export function FeaturedStrip({ tools }: Readonly<{ tools: Tool[] }>) {
   return (
-    <div className="grid gap-4 lg:grid-cols-3">
+    <div className="grid gap-4 lg:grid-cols-12">
       {tools.map((tool, index) => (
         <article
           key={tool.slug}
           className={cn(
-            "group rounded-[2rem] border border-stone-200 bg-white p-6 shadow-[0_12px_36px_rgba(28,25,23,0.06)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_80px_rgba(28,25,23,0.10)]",
-            index === 0 ? "lg:col-span-2" : ""
+            "group flex h-full flex-col rounded-[2rem] border border-stone-200 bg-white p-6 shadow-[0_12px_36px_rgba(28,25,23,0.06)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_80px_rgba(28,25,23,0.10)]",
+            index === 0 ? "lg:col-span-7" : "lg:col-span-5"
           )}
         >
           <div className="flex items-start justify-between gap-3">
@@ -244,7 +239,7 @@ export function FeaturedStrip({ tools }: Readonly<{ tools: Tool[] }>) {
               <Tag key={tag}>{tag}</Tag>
             ))}
           </div>
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="mt-auto flex flex-wrap gap-3 pt-6">
             <Link
               href={`/tools/${tool.slug}`}
               className="inline-flex items-center gap-2 rounded-full bg-stone-950 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-stone-800"
@@ -268,22 +263,26 @@ export function FeaturedStrip({ tools }: Readonly<{ tools: Tool[] }>) {
 
 export function CategoryGrid({ items }: Readonly<{ items: CategorySummary[] }>) {
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
       {items.map((category) => (
         <Link
           key={category.slug}
           href={`/${category.slug}`}
-          className="group rounded-[1.75rem] border border-stone-200 bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-orange-200 hover:shadow-[0_18px_48px_rgba(28,25,23,0.08)]"
+          className="group flex h-full flex-col rounded-[1.75rem] border border-stone-200 bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-orange-200 hover:shadow-[0_18px_48px_rgba(28,25,23,0.08)]"
         >
           <div className="flex items-center justify-between gap-4">
-            <div>
-              <p className="text-lg font-semibold tracking-tight text-stone-950">{category.label}</p>
-              <p className="mt-2 text-sm leading-6 text-stone-600">{category.description}</p>
-            </div>
+            <span className="inline-flex rounded-full border border-stone-200 bg-[#faf7f1] px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-stone-600">
+              Category
+            </span>
             <div className="rounded-2xl bg-[#f8f3ea] px-3 py-2 text-sm font-semibold text-stone-700">
               {category.count}
             </div>
           </div>
+          <div className="mt-6">
+            <p className="text-lg font-semibold tracking-tight text-stone-950">{category.label}</p>
+            <p className="mt-2 text-sm leading-6 text-stone-600">{category.description}</p>
+          </div>
+          <div className="mt-auto pt-6 text-sm font-semibold text-orange-700">Explore category</div>
         </Link>
       ))}
     </div>
@@ -312,6 +311,11 @@ export function ToolCard({ tool, priority }: Readonly<{ tool: Tool; priority?: b
       </div>
 
       <p className="mt-4 line-clamp-4 text-sm leading-7 text-stone-600">{tool.description}</p>
+
+      <div className="mt-4 rounded-[1.25rem] border border-stone-200 bg-[#faf7f1] px-4 py-3 text-sm text-stone-600">
+        Built for <span className="font-semibold text-stone-900">{tool.subcategory}</span> workflows in{" "}
+        {tool.categoryLabel}.
+      </div>
 
       <div className="mt-5 flex flex-wrap gap-2">
         {tool.tags.slice(0, 4).map((tag) => (
@@ -476,6 +480,27 @@ export function SkeletonCard() {
       <div className="mt-8 flex gap-2">
         <div className="h-9 w-24 rounded-full bg-stone-100" />
         <div className="h-9 w-24 rounded-full bg-stone-200" />
+      </div>
+    </div>
+  );
+}
+
+function FooterLinkGroup({
+  title,
+  links
+}: Readonly<{
+  title: string;
+  links: { href: string; label: string }[];
+}>) {
+  return (
+    <div>
+      <p className="text-sm font-semibold text-stone-900">{title}</p>
+      <div className="mt-4 grid gap-3 text-sm text-stone-600">
+        {links.map((link) => (
+          <Link key={link.href} href={link.href} className="transition hover:text-stone-950">
+            {link.label}
+          </Link>
+        ))}
       </div>
     </div>
   );

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Nunito_Sans, Sora } from "next/font/google";
 
 import { JsonLd } from "@/components/json-ld";
 import { organization } from "@/lib/content";
@@ -9,10 +9,16 @@ import { absoluteUrl } from "@/lib/utils";
 
 import "./globals.css";
 
-const inter = Inter({
+const nunitoSans = Nunito_Sans({
   subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap"
+  variable: "--font-nunito-sans",
+  weight: ["300", "400", "500", "600", "700"]
+});
+
+const sora = Sora({
+  subsets: ["latin"],
+  variable: "--font-sora",
+  weight: ["300", "400", "500", "600", "700", "800"]
 });
 
 export const metadata: Metadata = {
@@ -45,8 +51,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${inter.variable} min-h-screen bg-[#faf7f1] font-[family-name:var(--font-inter)] text-stone-900 antialiased`}>
+    <html lang="en" className={`${nunitoSans.variable} ${sora.variable}`}>
+      <body className="min-h-screen bg-[#faf7f1] text-stone-900 antialiased">
         <JsonLd
           data={[
             {
