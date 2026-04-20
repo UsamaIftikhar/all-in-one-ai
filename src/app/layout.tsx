@@ -5,7 +5,7 @@ import { JsonLd } from "@/components/json-ld";
 import { organization } from "@/lib/content";
 import { Footer, Navbar } from "@/components/site-chrome";
 import { siteConfig } from "@/lib/seo";
-import { absoluteUrl } from "@/lib/utils";
+import { absoluteUrl, getSiteUrl } from "@/lib/utils";
 
 import "./globals.css";
 
@@ -22,7 +22,7 @@ const sora = Sora({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://allinoneai.site"),
+  metadataBase: new URL(getSiteUrl()),
   title: {
     default: "Discover the Best AI Tools in 2026 | All in One AI",
     template: "%s | All in One AI"

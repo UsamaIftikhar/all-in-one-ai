@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import type { FaqItem } from "@/lib/types";
-import { absoluteUrl } from "@/lib/utils";
+import { absoluteUrl, getCanonicalUrl } from "@/lib/utils";
 
 export const siteConfig = {
   name: "All in One AI",
@@ -28,17 +28,19 @@ export function createMetadata({
   path?: string;
   keywords?: string[];
 }): Metadata {
+  const canonicalUrl = getCanonicalUrl(path);
+
   return {
     title,
     description,
     keywords: [...siteConfig.keywords, ...keywords],
     alternates: {
-      canonical: absoluteUrl(path)
+      canonical: canonicalUrl
     },
     openGraph: {
       title,
       description,
-      url: absoluteUrl(path),
+      url: canonicalUrl,
       siteName: siteConfig.name,
       images: [
         {

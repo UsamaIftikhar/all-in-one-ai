@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, BadgeCheck, Flame, Menu, Search, Star } from "lucide-react";
+import { ArrowRight, BadgeCheck, Flame, Menu, Search, Sparkles, Star } from "lucide-react";
 
 import { GlobalSearchForm } from "@/components/global-search-form";
 import type { CategorySummary, Tool } from "@/lib/types";
@@ -19,10 +19,16 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-stone-200/80 bg-[rgba(250,247,241,0.88)] backdrop-blur">
       <Container className="flex h-18 items-center justify-between gap-4">
-        <Link href="/" className="flex items-center gap-3 font-extrabold tracking-tight text-stone-900" style={{ fontSize: "18px" }}>
-          <span>All in One AI</span>
+      
+  <Link href="/" className="flex items-center gap-3 text-sm font-semibold tracking-tight text-stone-900">
+          <div className="flex size-10 items-center justify-center rounded-2xl border border-stone-300 bg-white shadow-[0_8px_24px_rgba(28,25,23,0.06)]">
+            <Sparkles className="size-4 text-orange-500" />
+          </div>
+          <div>
+            <span className="block text-base">All in One AI</span>
+            <span className="block text-xs font-medium text-stone-500">Premium AI tools discovery</span>
+          </div>
         </Link>
-
         <nav className="hidden flex-1 items-center justify-center gap-8 text-sm font-medium text-stone-600 md:flex">
           <Link href="/" className="transition hover:text-stone-950">
             Home
