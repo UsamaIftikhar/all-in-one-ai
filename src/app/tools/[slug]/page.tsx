@@ -5,13 +5,7 @@ import { ArrowUpRight, CheckCircle2, CircleSlash, Sparkles } from "lucide-react"
 
 import { FaqSection } from "@/components/faq-section";
 import { JsonLd } from "@/components/json-ld";
-import {
-  Badge,
-  Container,
-  SectionHeading,
-  Tag,
-  ToolCard
-} from "@/components/site-chrome";
+import { Badge, Container, SectionHeading, Tag, ToolCard } from "@/components/site-chrome";
 import { getToolFaqs } from "@/lib/content";
 import { allTools, getRelatedTools, getToolBySlug } from "@/lib/data";
 import { buildFaqSchema, createMetadata } from "@/lib/seo";
@@ -56,7 +50,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
   const faqs = getToolFaqs(tool.name, tool.categoryLabel, tool.subcategory);
 
   return (
-    <Container className="space-y-10 py-16">
+    <Container className="space-y-10 py-16 lg:py-20">
       <JsonLd data={buildSchemas(tool, relatedTools, faqs)} />
 
       <section className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
@@ -102,6 +96,14 @@ export default async function ToolPage({ params }: ToolPageProps) {
             </Link>
           </div>
 
+          <div className="mt-8 rounded-[1.5rem] border border-stone-200 bg-[#faf7f1] p-5">
+            <div className="grid gap-4 sm:grid-cols-3">
+              <SummaryItem label="Category" value={tool.categoryLabel} />
+              <SummaryItem label="Primary focus" value={tool.subcategory} />
+              <SummaryItem label="Access" value={tool.accessType === "freemium" ? "Freemium" : tool.accessType === "free" ? "Free" : "Paid"} />
+            </div>
+          </div>
+
           <div className="mt-8 flex flex-wrap gap-2">
             {tool.tags.map((tag) => (
               <Tag key={tag}>{tag}</Tag>
@@ -111,83 +113,11 @@ export default async function ToolPage({ params }: ToolPageProps) {
 
         <aside className="space-y-4">
           <SidebarNote
-            title="How to compare this tool"
-            description="Check output quality, speed, onboarding effort, and whether the product solves one real workflow better than its alternatives."
+            title="Quick overview"
+            description={`Review ${tool.name}'s category, pricing, features, and alternatives before opening the external product page.`}
           />
-          <SidebarNote
-            title="Best buying signal"
-            description={`If ${tool.name} saves meaningful time on a repeatable ${tool.subcategory.toLowerCase()} task, it is probably worth keeping on your shortlist.`}
-          />
-        </aside>
-      </section>
-
-      <section className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
-        <div className="space-y-6">
-          <div className="grid gap-6 lg:grid-cols-2">
-            <InfoCard
-              icon={<Sparkles className="size-5 text-orange-500" />}
-              title="Features"
-              items={tool.features}
-            />
-            <InfoCard
-              icon={<CheckCircle2 className="size-5 text-emerald-600" />}
-              title="Use cases"
-              items={tool.useCases}
-            />
-          </div>
-
-          <div className="grid gap-6 lg:grid-cols-2">
-            <InfoCard icon={<CheckCircle2 className="size-5 text-emerald-600" />} title="Pros" items={tool.pros} />
-            <InfoCard icon={<CircleSlash className="size-5 text-rose-500" />} title="Cons" items={tool.cons} />
-          </div>
-
-          <section className="rounded-[2rem] border border-stone-200 bg-white p-8 shadow-sm">
-            <SectionHeading
-              eyebrow="Alternatives"
-              title={`Alternatives to ${tool.name}`}
-              description={`Compare similar ${tool.categoryLabel.toLowerCase()} if you are still narrowing down the right product.`}
-            />
-            <div className="grid gap-4 md:grid-cols-2">
-              {relatedTools.map((relatedTool) => (
-                <ToolCard key={relatedTool.slug} tool={relatedTool} />
-              ))}
-            </div>
-          </section>
-
-          <section className="rounded-[2rem] border border-stone-200 bg-[#f5efe4] p-8 shadow-sm">
-            <SectionHeading
-              eyebrow="Editorial note"
-              title={`Should you use ${tool.name}?`}
-              description={`${tool.name} makes the most sense when ${tool.subcategory.toLowerCase()} is a repeatable workflow for your team. The best way to validate fit is to test it on one real task and compare the result against at least two alternatives in the same category.`}
-            />
-            <div className="grid gap-4 md:grid-cols-3">
-              <div className="rounded-[1.5rem] border border-stone-200 bg-white p-5 shadow-sm">
-                <p className="font-semibold text-stone-900">Best fit</p>
-                <p className="mt-3 text-sm leading-7 text-stone-600">
-                  Teams that need faster {tool.subcategory.toLowerCase()} output with less repetitive manual work.
-                </p>
-              </div>
-              <div className="rounded-[1.5rem] border border-stone-200 bg-white p-5 shadow-sm">
-                <p className="font-semibold text-stone-900">Compare on</p>
-                <p className="mt-3 text-sm leading-7 text-stone-600">
-                  Output quality, speed, pricing, integrations, and how easy it is to roll out in production.
-                </p>
-              </div>
-              <div className="rounded-[1.5rem] border border-stone-200 bg-white p-5 shadow-sm">
-                <p className="font-semibold text-stone-900">Watch for</p>
-                <p className="mt-3 text-sm leading-7 text-stone-600">
-                  Template quality, usage limits, and whether the product actually saves time after setup.
-                </p>
-              </div>
-            </div>
-          </section>
-
-          <FaqSection title={`${tool.name} FAQ`} items={faqs} />
-        </div>
-
-        <div className="space-y-4">
           <div className="rounded-[2rem] border border-stone-200 bg-white p-6 shadow-sm">
-            <p className="text-sm font-semibold text-stone-900">Quick summary</p>
+            <p className="text-sm font-semibold text-stone-900">Page details</p>
             <dl className="mt-4 space-y-4 text-sm">
               <div>
                 <dt className="text-stone-500">Category</dt>
@@ -204,12 +134,65 @@ export default async function ToolPage({ params }: ToolPageProps) {
             </dl>
           </div>
           <SidebarNote
-            title="Next step"
-            description="Visit the tool, then compare at least two alternatives from the same category before making a final decision."
+            title="Comparison tip"
+            description="The strongest shortlists usually come from testing one real task against two or three tools in the same category."
+          />
+        </aside>
+      </section>
+
+      <section className="grid gap-6 lg:grid-cols-2">
+        <InfoCard icon={<Sparkles className="size-5 text-orange-500" />} title="Features" items={tool.features} />
+        <InfoCard icon={<CheckCircle2 className="size-5 text-emerald-600" />} title="Use cases" items={tool.useCases} />
+        <InfoCard icon={<CheckCircle2 className="size-5 text-emerald-600" />} title="Pros" items={tool.pros} />
+        <InfoCard icon={<CircleSlash className="size-5 text-rose-500" />} title="Cons" items={tool.cons} />
+      </section>
+
+      <section className="rounded-[2rem] border border-stone-200 bg-[#f5efe4] p-8 shadow-sm">
+        <SectionHeading
+          eyebrow="Tool overview"
+          title={`Why teams explore ${tool.name}`}
+          description={`${tool.name} fits teams that want a cleaner workflow around ${tool.subcategory.toLowerCase()} and need a faster way to evaluate whether the product deserves a place in their stack.`}
+        />
+        <div className="grid gap-4 md:grid-cols-3">
+          <EditorialCard
+            title="Best fit"
+            description={`Teams that need faster ${tool.subcategory.toLowerCase()} output with less repetitive manual work.`}
+          />
+          <EditorialCard
+            title="Compare on"
+            description="Output quality, speed, pricing, integrations, and how quickly the tool becomes useful in practice."
+          />
+          <EditorialCard
+            title="Watch for"
+            description="Usage limits, onboarding effort, and whether the product truly saves time once setup is done."
           />
         </div>
       </section>
+
+      <section className="rounded-[2rem] border border-stone-200 bg-white p-8 shadow-sm">
+        <SectionHeading
+          eyebrow="Related tools"
+          title={`Alternatives to ${tool.name}`}
+          description={`Compare similar ${tool.categoryLabel.toLowerCase()} if you are still narrowing down the right product.`}
+        />
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+          {relatedTools.map((relatedTool) => (
+            <ToolCard key={relatedTool.slug} tool={relatedTool} />
+          ))}
+        </div>
+      </section>
+
+      <FaqSection title={`${tool.name} FAQ`} items={faqs} />
     </Container>
+  );
+}
+
+function SummaryItem({ label, value }: Readonly<{ label: string; value: string }>) {
+  return (
+    <div>
+      <p className="text-sm text-stone-500">{label}</p>
+      <p className="mt-1 text-base font-semibold text-stone-900">{value}</p>
+    </div>
   );
 }
 
@@ -218,6 +201,15 @@ function SidebarNote({ title, description }: Readonly<{ title: string; descripti
     <div className="rounded-[2rem] border border-stone-200 bg-[#f5efe4] p-6 shadow-sm">
       <p className="text-sm font-semibold text-stone-900">{title}</p>
       <p className="mt-2 text-sm leading-6 text-stone-600">{description}</p>
+    </div>
+  );
+}
+
+function EditorialCard({ title, description }: Readonly<{ title: string; description: string }>) {
+  return (
+    <div className="rounded-[1.5rem] border border-stone-200 bg-white p-5 shadow-sm">
+      <p className="font-semibold text-stone-900">{title}</p>
+      <p className="mt-3 text-sm leading-7 text-stone-600">{description}</p>
     </div>
   );
 }
