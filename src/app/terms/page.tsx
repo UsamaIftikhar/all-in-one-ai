@@ -106,6 +106,26 @@ const termsSections = [
   }
 ] as const;
 
+function hasBullets(value: unknown): value is { bullets: readonly string[] } {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    "bullets" in value &&
+    Array.isArray((value as { bullets?: unknown }).bullets)
+  );
+}
+
+function hasSubsections(
+  value: unknown
+): value is { subsections: readonly { title: string; paragraphs: readonly string[]; bullets?: readonly string[] }[] } {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    "subsections" in value &&
+    Array.isArray((value as { subsections?: unknown }).subsections)
+  );
+}
+
 export default function TermsPage() {
   return (
     <Container className="py-16 lg:py-20">
@@ -129,7 +149,7 @@ export default function TermsPage() {
                 ))}
               </div>
 
-              {section.bullets?.length ? (
+              {hasBullets(section) && section.bullets.length ? (
                 <div className="mt-4 space-y-3 text-base leading-8 text-stone-600">
                   {section.bullets.map((bullet) => (
                     <p key={bullet}>{bullet}</p>
@@ -137,7 +157,7 @@ export default function TermsPage() {
                 </div>
               ) : null}
 
-              {section.subsections?.length ? (
+              {hasSubsections(section) && section.subsections.length ? (
                 <div className="mt-6 space-y-8">
                   {section.subsections.map((subsection) => (
                     <div key={subsection.title}>
@@ -146,7 +166,9 @@ export default function TermsPage() {
                         {subsection.paragraphs.map((paragraph) => (
                           <p key={paragraph}>{paragraph}</p>
                         ))}
-                        {subsection.bullets?.map((bullet) => <p key={bullet}>{bullet}</p>)}
+                        {hasBullets(subsection)
+                          ? subsection.bullets.map((bullet) => <p key={bullet}>{bullet}</p>)
+                          : null}
                       </div>
                     </div>
                   ))}
