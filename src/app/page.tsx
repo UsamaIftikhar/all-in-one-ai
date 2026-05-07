@@ -14,18 +14,27 @@ import {
 import { guideDefinitions, homeFaqs } from "@/lib/content";
 import { categories, featuredTools, trendingTools } from "@/lib/data";
 import { buildFaqSchema, createMetadata } from "@/lib/seo";
-import { absoluteUrl } from "@/lib/utils";
+import { absoluteUrl, getSiteUrl } from "@/lib/utils";
 
-export const metadata = createMetadata({
+const baseHomeMetadata = createMetadata({
   title: "Discover the Best AI Tools in 2026",
   description:
     "Browse a premium AI tools directory with category pages, featured tools, trending products, and SEO-friendly descriptions built to rank for best AI tools.",
   path: "/"
 });
 
+export const metadata = {
+  ...baseHomeMetadata,
+  alternates: {
+    ...baseHomeMetadata.alternates,
+    canonical: undefined
+  }
+};
+
 export default function HomePage() {
   return (
     <>
+      <link rel="canonical" href={`${getSiteUrl()}/`} />
       <JsonLd
         data={[
           {

@@ -51,6 +51,9 @@ export function createMetadata({
   ogImage?: string;
 }): Metadata {
   const canonicalUrl = getCanonicalUrl(path);
+  const trimmedPath = path.trim();
+  const isHome = !trimmedPath || trimmedPath === "/";
+  const canonicalForMetadata = isHome ? "/" : canonicalUrl;
   const image = ogImage ?? siteConfig.socialImage;
 
   return {
@@ -58,7 +61,7 @@ export function createMetadata({
     description,
     keywords: [...siteConfig.keywords, ...keywords],
     alternates: {
-      canonical: canonicalUrl
+      canonical: canonicalForMetadata
     },
     openGraph: {
       title,

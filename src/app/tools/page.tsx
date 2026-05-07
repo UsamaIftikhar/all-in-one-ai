@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 import { DirectoryExplorer } from "@/components/directory-explorer";
 import { JsonLd } from "@/components/json-ld";
 import { Container, SectionHeading } from "@/components/site-chrome";
@@ -5,13 +7,26 @@ import { allTools, categories } from "@/lib/data";
 import { createMetadata } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/utils";
 
-export const metadata = createMetadata({
-  title: "AI Tools Directory",
-  description:
-    "Browse all AI tools with search, category tabs, and responsive cards to quickly find the right tools for your workflow.",
-  path: "/tools",
-  keywords: ["AI tools directory", "browse AI tools", "AI tools by category"]
-});
+export const metadata: Metadata = {
+  ...createMetadata({
+    title: "AI Tools Directory",
+    description:
+      "Browse all AI tools with search, category tabs, and responsive cards to quickly find the right tools for your workflow.",
+    path: "/tools",
+    keywords: ["AI tools directory", "browse AI tools", "AI tools by category"]
+  }),
+  robots: {
+    index: false,
+    follow: true,
+    googleBot: {
+      index: false,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1
+    }
+  }
+};
 
 export default function ToolsPage() {
   return (

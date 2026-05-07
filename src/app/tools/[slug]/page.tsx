@@ -9,10 +9,17 @@ import { getToolFaqs } from "@/lib/content";
 import { allTools, getRelatedTools, getToolBySlug } from "@/lib/data";
 import { buildFaqSchema, buildOfferSchema, createMetadata } from "@/lib/seo";
 import type { Tool } from "@/lib/types";
-import { absoluteUrl } from "@/lib/utils";
+import { absoluteUrl, getCanonicalUrl } from "@/lib/utils";
 
 type ToolPageProps = {
   params: Promise<{ slug: string }>;
+};
+
+const DUPLICATE_TOOL_SLUGS: Record<string, string> = {
+  "eleven-labs": "elevenlabs",
+  "jasper-ai": "jasper",
+  "runway-ml": "runwayml",
+  wellsaid: "wellsaid-labs"
 };
 
 export async function generateStaticParams() {
@@ -29,13 +36,38 @@ export async function generateMetadata({ params }: ToolPageProps): Promise<Metad
     return {};
   }
 
-  return createMetadata({
+  const preferredSlug = DUPLICATE_TOOL_SLUGS[tool.slug];
+  const canonicalPath = preferredSlug ? `/tools/${preferredSlug}` : `/tools/${tool.slug}`;
+
+  const baseMetadata = createMetadata({
     title: `${tool.name} Review and Alternatives`,
     description: `${tool.name} is listed in our ${tool.categoryLabel.toLowerCase()} directory with features, use cases, pros, cons, alternatives, and an affiliate-ready CTA.`,
-    path: `/tools/${tool.slug}`,
+    path: canonicalPath,
     keywords: [tool.name, tool.categoryLabel.toLowerCase(), `${tool.subcategory.toLowerCase()} AI tool`],
     ogType: "article"
   });
+
+  if (preferredSlug) {
+    return {
+      ...baseMetadata,
+      alternates: {
+        canonical: getCanonicalUrl(canonicalPath)
+      },
+      robots: {
+        index: false,
+        follow: true,
+        googleBot: {
+          index: false,
+          follow: true,
+          "max-image-preview": "large",
+          "max-snippet": -1,
+          "max-video-preview": -1
+        }
+      }
+    };
+  }
+
+  return baseMetadata;
 }
 
 export default async function ToolPage({ params }: ToolPageProps) {

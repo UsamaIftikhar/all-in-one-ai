@@ -1,50 +1,105 @@
+import fs from "node:fs";
+import path from "node:path";
+
 import type { MetadataRoute } from "next";
 import { guideDefinitions } from "@/lib/content";
 import { allTools, categories } from "@/lib/data";
 import { absoluteUrl } from "@/lib/utils";
 
-const BUILD_DATE = new Date();
+const ROOT = process.cwd();
+
+const DUPLICATE_TOOL_SLUGS = new Set([
+  "eleven-labs",
+  "jasper-ai",
+  "runway-ml",
+  "wellsaid"
+]);
+
+function safeMtime(absolutePath: string, fallback: Date): Date {
+  try {
+    return fs.statSync(absolutePath).mtime;
+  } catch {
+    return fallback;
+  }
+}
+
+function pageMtime(routeSegments: string[], fallback: Date): Date {
+  const candidates = [
+    path.join(ROOT, "src", "app", ...routeSegments, "page.tsx"),
+    path.join(ROOT, "src", "app", ...routeSegments, "page.ts")
+  ];
+
+  for (const candidate of candidates) {
+    if (fs.existsSync(candidate)) {
+      return safeMtime(candidate, fallback);
+    }
+  }
+
+  return fallback;
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const buildDate = new Date();
+  const toolsDataMtime = safeMtime(path.join(ROOT, "src", "data", "tools.generated.json"), buildDate);
+
+  const sourceMtimes = new Map<string, Date>();
+  const sourceFiles = ["README.md", "marketing.md", "IMAGE.md"];
+  for (const file of sourceFiles) {
+    sourceMtimes.set(file, safeMtime(path.join(ROOT, file), toolsDataMtime));
+  }
+
+  const homeMtime = pageMtime([], buildDate);
+
   const staticPages = [
-    { path: "/submit",  priority: 0.6 },
-    { path: "/about",   priority: 0.5 },
-    { path: "/contact", priority: 0.5 },
-    { path: "/privacy", priority: 0.3 },
-    { path: "/terms",   priority: 0.3 },
-    { path: "/search",  priority: 0.6 }  // ← was missing
+    { path: "/submit", segments: ["submit"], priority: 0.6 },
+    { path: "/about", segments: ["about"], priority: 0.5 },
+    { path: "/contact", segments: ["contact"], priority: 0.5 },
+    { path: "/privacy", segments: ["privacy"], priority: 0.3 },
+    { path: "/terms", segments: ["terms"], priority: 0.3 },
+    { path: "/search", segments: ["search"], priority: 0.6 }
   ];
+
+  const categoryMtimes = new Map<string, Date>();
+  for (const tool of allTools) {
+    const toolMtime = sourceMtimes.get(tool.sourceFile) ?? toolsDataMtime;
+    const existing = categoryMtimes.get(tool.categorySlug);
+    if (!existing || toolMtime > existing) {
+      categoryMtimes.set(tool.categorySlug, toolMtime);
+    }
+  }
 
   return [
     {
       url: absoluteUrl("/"),
-      lastModified: BUILD_DATE,
+      lastModified: homeMtime,
       changeFrequency: "daily",
       priority: 1.0
     },
-    ...staticPages.map(({ path, priority }) => ({
-      url: absoluteUrl(path),
-      lastModified: BUILD_DATE,
+    ...staticPages.map(({ path: pagePath, segments, priority }) => ({
+      url: absoluteUrl(pagePath),
+      lastModified: pageMtime(segments, buildDate),
       changeFrequency: "monthly" as const,
       priority
     })),
     ...guideDefinitions.map((guide) => ({
       url: absoluteUrl(`/${guide.slug}`),
-      lastModified: BUILD_DATE,
+      lastModified: pageMtime([guide.slug], buildDate),
       changeFrequency: "weekly" as const,
       priority: 0.8
     })),
     ...categories.map((category) => ({
       url: absoluteUrl(`/${category.slug}`),
-      lastModified: BUILD_DATE,
+      lastModified: categoryMtimes.get(category.slug) ?? toolsDataMtime,
       changeFrequency: "weekly" as const,
-      priority: 0.9   // ← bumped from 0.8, categories are high value
+      priority: 0.9
     })),
-    ...allTools.map((tool) => ({
-      url: absoluteUrl(`/tools/${tool.slug}`),
-      lastModified: BUILD_DATE,
-      changeFrequency: "weekly" as const,
-      priority: 0.7
-    }))
+    ...allTools
+      .filter((tool) => !DUPLICATE_TOOL_SLUGS.has(tool.slug))
+      .map((tool) => ({
+        url: absoluteUrl(`/tools/${tool.slug}`),
+        lastModified: sourceMtimes.get(tool.sourceFile) ?? toolsDataMtime,
+        changeFrequency: "weekly" as const,
+        priority: 0.7
+      }))
   ];
 }

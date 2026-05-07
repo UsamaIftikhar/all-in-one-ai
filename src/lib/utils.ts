@@ -27,10 +27,18 @@ export function getCanonicalUrl(path = "/") {
     return path;
   }
 
-  const normalizedPath = path.trim() ? path : "/";
+  const trimmed = path.trim();
+  const normalizedPath = trimmed ? trimmed : "/";
   const pathname = normalizedPath.startsWith("/") ? normalizedPath : `/${normalizedPath}`;
 
-  return new URL(pathname, `${getSiteUrl()}/`).toString();
+  const url = new URL(pathname, `${getSiteUrl()}/`);
+  let canonical = url.toString();
+
+  if (url.pathname !== "/" && canonical.endsWith("/")) {
+    canonical = canonical.slice(0, -1);
+  }
+
+  return canonical;
 }
 
 export function absoluteUrl(path = "/") {
