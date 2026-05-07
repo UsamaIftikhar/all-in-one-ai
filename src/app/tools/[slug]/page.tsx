@@ -2,13 +2,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ArrowUpRight, CheckCircle2, CircleSlash, Sparkles } from "lucide-react";
-
 import { FaqSection } from "@/components/faq-section";
 import { JsonLd } from "@/components/json-ld";
 import { Badge, Container, SectionHeading, Tag, ToolCard } from "@/components/site-chrome";
 import { getToolFaqs } from "@/lib/content";
 import { allTools, getRelatedTools, getToolBySlug } from "@/lib/data";
-import { buildFaqSchema, createMetadata } from "@/lib/seo";
+import { buildFaqSchema, buildOfferSchema, createMetadata } from "@/lib/seo";
 import type { Tool } from "@/lib/types";
 import { absoluteUrl } from "@/lib/utils";
 
@@ -34,7 +33,8 @@ export async function generateMetadata({ params }: ToolPageProps): Promise<Metad
     title: `${tool.name} Review and Alternatives`,
     description: `${tool.name} is listed in our ${tool.categoryLabel.toLowerCase()} directory with features, use cases, pros, cons, alternatives, and an affiliate-ready CTA.`,
     path: `/tools/${tool.slug}`,
-    keywords: [tool.name, tool.categoryLabel.toLowerCase(), `${tool.subcategory.toLowerCase()} AI tool`]
+    keywords: [tool.name, tool.categoryLabel.toLowerCase(), `${tool.subcategory.toLowerCase()} AI tool`],
+    ogType: "article"
   });
 }
 
@@ -269,12 +269,7 @@ function buildSchemas(tool: Tool, relatedTools: Tool[], faqs: { question: string
       applicationCategory: tool.categoryLabel,
       operatingSystem: "Web",
       url: tool.link,
-      offers: {
-        "@type": "Offer",
-        url: tool.link,
-        price: "0",
-        priceCurrency: "USD"
-      },
+      offers: buildOfferSchema(tool.accessType, tool.link), // ← fixed: uses real accessType
       featureList: tool.features,
       keywords: tool.tags.join(", "),
       sameAs: [tool.link]
