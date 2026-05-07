@@ -32,6 +32,9 @@ export const metadata: Metadata = {
   authors: [{ name: organization.name, url: absoluteUrl("/") }],
   creator: organization.name,
   publisher: organization.name,
+  alternates: {
+    canonical: absoluteUrl("/")
+  },
   verification: {
     other: {
       "msvalidate.01": "69A0EA13CABBF0CB6485A75C8F3F68CB"
