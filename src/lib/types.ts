@@ -4,6 +4,18 @@ export type ToolAlternative = {
   categorySlug: string;
 };
 
+export type PricingDetail = {
+  free: boolean;
+  freeTrial: boolean;
+  startingPrice: string;
+  pricingModel: string;
+};
+
+export type ToolFaqItem = {
+  question: string;
+  answer: string;
+};
+
 export type Tool = {
   name: string;
   slug: string;
@@ -24,6 +36,15 @@ export type Tool = {
   trending: boolean;
   sourceFile: string;
   alternatives: ToolAlternative[];
+  // Enriched fields (present when enriched: true)
+  enriched?: boolean;
+  longDescription?: string;
+  shortDescription?: string;
+  bestFor?: string;
+  pricingDetail?: PricingDetail;
+  lastReviewed?: string;
+  faqs?: ToolFaqItem[];
+  alternativeSlugs?: string[];
 };
 
 export type CategorySummary = {

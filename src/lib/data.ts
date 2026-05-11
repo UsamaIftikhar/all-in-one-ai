@@ -1,4 +1,5 @@
 import toolsData from "@/data/tools.generated.json";
+import { enrichedTools } from "@/data/tools.enriched";
 import type { CategorySummary, Tool } from "@/lib/types";
 
 const CATEGORY_DESCRIPTIONS: Record<string, string> = {
@@ -22,7 +23,12 @@ const CATEGORY_DESCRIPTIONS: Record<string, string> = {
     "Discover niche AI products that do not fit a single bucket but are still worth comparing.",
 };
 
-export const allTools = (toolsData as Tool[]).sort((left, right) => left.name.localeCompare(right.name));
+export const allTools = (toolsData as Tool[])
+  .map((tool) => {
+    const patch = enrichedTools[tool.slug];
+    return patch ? { ...tool, ...patch } : tool;
+  })
+  .sort((left, right) => left.name.localeCompare(right.name));
 
 export const categories: CategorySummary[] = Object.values(
   allTools.reduce<Record<string, CategorySummary>>((accumulator, tool) => {

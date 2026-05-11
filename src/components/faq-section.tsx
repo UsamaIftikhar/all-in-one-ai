@@ -3,6 +3,7 @@
 import { Minus, Plus } from "lucide-react";
 import { useState } from "react";
 
+import { RichText } from "@/components/rich-text";
 import type { FaqItem } from "@/lib/types";
 
 export function FaqSection({
@@ -45,7 +46,7 @@ export function FaqSection({
                 openIndex === index ? "mt-3 max-h-40 opacity-100" : "max-h-0 opacity-0"
               }`}
             >
-              <p>{item.answer}</p>
+              <RichText text={item.answer} />
             </div>
           </article>
         ))}
